@@ -333,29 +333,48 @@
         color: var(--text-primary);
       }
 
-      /* Theme Toggle Button */
-      .theme-toggle-btn {
+      .theme-toggle {
         position: absolute;
         top: 20px;
         right: 20px;
-        background: var(--input-bg);
-        border: 1px solid var(--input-border);
-        color: var(--text-secondary);
-        padding: 10px 14px;
-        border-radius: 12px;
-        cursor: pointer;
         display: flex;
-        align-items: center;
-        gap: 8px;
-        font-family: inherit;
-        font-size: 0.95rem;
-        font-weight: 500;
-        transition: all 0.3s;
+        gap: 3px;
+        padding: 3px;
+        border: 1px solid var(--input-border);
+        border-radius: 999px;
+        background: var(--input-bg);
       }
 
-      .theme-toggle-btn:hover {
-        border-color: var(--text-secondary);
+      .theme-option {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 500;
+        line-height: 1;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .theme-option:hover {
         color: var(--text-primary);
+      }
+
+      .theme-option[aria-pressed="true"] {
+        background: #e6c33b;
+        color: #111827;
+      }
+
+      .theme-option:focus-visible {
+        outline: 2px solid var(--accent-purple);
+        outline-offset: 2px;
       }
 
       /* Games Count Summary */
@@ -706,7 +725,10 @@
 
   <body>
     <header>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema">🌙 Oscuro</button>
+      <div id="theme-toggle" class="theme-toggle" role="group" aria-label="Theme">
+        <button class="theme-option" type="button" data-theme="light" aria-pressed="false"><span aria-hidden="true">☼</span> Light</button>
+        <button class="theme-option" type="button" data-theme="dark" aria-pressed="true"><span aria-hidden="true">☾</span> Dark</button>
+      </div>
       <h1>Colección BGG de <strong>pezhammer</strong></h1>
       <p>Juegos de mesa base organizados de forma interactiva</p>
     </header>
@@ -804,7 +826,7 @@
 
     <footer>
       Generado automáticamente a partir del XML de BoardGameGeek. Diseñado por <strong><a href="https://pezhammer.wordpress.com/">pezhammer</a> + IA</strong>.
-      <div class="footer-date">Página generada el día 15 de diciembre de 2026.</div>
+      <div class="footer-date">Página generada el día 31 de diciembre de 2026.</div>
     </footer>
 
     <!-- Scroll to Top Button -->
@@ -1020,7 +1042,7 @@
     "minplayers": 1,
     "maxplayers": 4,
     "playingtime": 120,
-    "rating": 7.3
+    "rating": 7.4
   },
   {
     "id": "29603",
@@ -1075,7 +1097,7 @@
     "minplayers": 1,
     "maxplayers": 1,
     "playingtime": 0,
-    "rating": 7.1
+    "rating": 7.2
   },
   {
     "id": "135116",
@@ -2010,7 +2032,7 @@
     "minplayers": 2,
     "maxplayers": 2,
     "playingtime": 75,
-    "rating": 7.1
+    "rating": 7.0
   },
   {
     "id": "269420",
@@ -2087,7 +2109,7 @@
     "minplayers": 1,
     "maxplayers": 2,
     "playingtime": 30,
-    "rating": 6.9
+    "rating": 7.0
   },
   {
     "id": "227224",
@@ -2698,8 +2720,8 @@
     "id": "389135",
     "name": "Battles of Napoleonic Europe: A Solitaire Wargame",
     "year": 2023,
-    "thumbnail": "https://cf.geekdo-images.com/NdjLuyBuhqUHm4oroJja5w__small/img/qIxvNCQJqKo26NPlIuxFuiEs3b0=/fit-in/200x150/filters:strip_icc()/pic9877394.jpg",
-    "image": "https://cf.geekdo-images.com/NdjLuyBuhqUHm4oroJja5w__original/img/woyCMGMOBqfDqlvhECcq_E-1MHQ=/0x0/filters:format(jpeg)/pic9877394.jpg",
+    "thumbnail": "https://cf.geekdo-images.com/Zkv5q8V2mtsza3PfA3eQSw__small/img/12CvFl8sWtPJ8KSCW1jsxYDWeic=/fit-in/200x150/filters:strip_icc()/pic8563393.png",
+    "image": "https://cf.geekdo-images.com/Zkv5q8V2mtsza3PfA3eQSw__original/img/oPL_nnzc3j3UOjnvG_SKO6-5gCE=/0x0/filters:format(png)/pic8563393.png",
     "minplayers": 1,
     "maxplayers": 1,
     "playingtime": 50,
@@ -2913,6 +2935,17 @@
     "maxplayers": 1,
     "playingtime": 40,
     "rating": 7.6
+  },
+  {
+    "id": "403683",
+    "name": "Algae, Inc.",
+    "year": 2024,
+    "thumbnail": "https://cf.geekdo-images.com/h5K5-_LUOz9TxKvSFUjDUQ__small/img/ccilHrV4d4jpqQF9VGz6o5PyDSg=/fit-in/200x150/filters:strip_icc()/pic7811904.jpg",
+    "image": "https://cf.geekdo-images.com/h5K5-_LUOz9TxKvSFUjDUQ__original/img/lKWhWmP0DkBc3Qvcka37X7ijw14=/0x0/filters:format(jpeg)/pic7811904.jpg",
+    "minplayers": 1,
+    "maxplayers": 4,
+    "playingtime": 120,
+    "rating": 7.8
   },
   {
     "id": "402024",
@@ -3253,7 +3286,7 @@
     "minplayers": 1,
     "maxplayers": 4,
     "playingtime": 90,
-    "rating": 8.1
+    "rating": 8.0
   },
   {
     "id": "424981",
@@ -3323,7 +3356,8 @@
       const statSoloFriendly = document.getElementById('stat-solo-friendly');
 
       // Theme Toggle
-      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeButtons = themeToggle.querySelectorAll('[data-theme]');
 
       // Theme Management Functions
       function loadTheme() {
@@ -3332,21 +3366,12 @@
       }
 
       function applyTheme(theme) {
-        if (theme === 'light') {
-          document.body.classList.add('light-theme');
-          themeToggleBtn.textContent = '☀️ Claro';
-          localStorage.setItem('bgg-theme', 'light');
-        } else {
-          document.body.classList.remove('light-theme');
-          themeToggleBtn.textContent = '🌙 Oscuro';
-          localStorage.setItem('bgg-theme', 'dark');
-        }
-      }
-
-      function toggleTheme() {
-        const currentTheme = localStorage.getItem('bgg-theme') || 'dark';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
+        const selectedTheme = theme === 'light' ? 'light' : 'dark';
+        document.body.classList.toggle('light-theme', selectedTheme === 'light');
+        themeButtons.forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.theme === selectedTheme));
+        });
+        localStorage.setItem('bgg-theme', selectedTheme);
       }
 
       // Initial Setup
@@ -3365,8 +3390,10 @@
         sortSelect.addEventListener('change', renderGames);
         playersSelect.addEventListener('change', renderGames);
         
-        // Theme toggle
-        themeToggleBtn.addEventListener('click', toggleTheme);
+        // Theme selection
+        themeButtons.forEach((button) => {
+          button.addEventListener('click', () => applyTheme(button.dataset.theme));
+        });
         
         // View Toggle Listener
         viewToggleBtn.addEventListener('click', () => {

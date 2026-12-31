@@ -568,29 +568,48 @@ def get_html_template(games_json_str, username):
         color: var(--text-primary);
       }}
 
-      /* Theme Toggle Button */
-      .theme-toggle-btn {{
+      .theme-toggle {{
         position: absolute;
         top: 20px;
         right: 20px;
-        background: var(--input-bg);
-        border: 1px solid var(--input-border);
-        color: var(--text-secondary);
-        padding: 10px 14px;
-        border-radius: 12px;
-        cursor: pointer;
         display: flex;
-        align-items: center;
-        gap: 8px;
-        font-family: inherit;
-        font-size: 0.95rem;
-        font-weight: 500;
-        transition: all 0.3s;
+        gap: 3px;
+        padding: 3px;
+        border: 1px solid var(--input-border);
+        border-radius: 999px;
+        background: var(--input-bg);
       }}
 
-      .theme-toggle-btn:hover {{
-        border-color: var(--text-secondary);
+      .theme-option {{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 500;
+        line-height: 1;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }}
+
+      .theme-option:hover {{
         color: var(--text-primary);
+      }}
+
+      .theme-option[aria-pressed="true"] {{
+        background: #e6c33b;
+        color: #111827;
+      }}
+
+      .theme-option:focus-visible {{
+        outline: 2px solid var(--accent-purple);
+        outline-offset: 2px;
       }}
 
       /* Games Count Summary */
@@ -941,7 +960,10 @@ def get_html_template(games_json_str, username):
 
   <body>
     <header>
-      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Cambiar tema">🌙 Oscuro</button>
+      <div id="theme-toggle" class="theme-toggle" role="group" aria-label="Theme">
+        <button class="theme-option" type="button" data-theme="light" aria-pressed="false"><span aria-hidden="true">☼</span> Light</button>
+        <button class="theme-option" type="button" data-theme="dark" aria-pressed="true"><span aria-hidden="true">☾</span> Dark</button>
+      </div>
       <h1>Colección BGG de <strong>{html.escape(username)}</strong></h1>
       <p>Juegos de mesa base organizados de forma interactiva</p>
     </header>
@@ -1071,7 +1093,8 @@ def get_html_template(games_json_str, username):
       const statSoloFriendly = document.getElementById('stat-solo-friendly');
 
       // Theme Toggle
-      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeButtons = themeToggle.querySelectorAll('[data-theme]');
 
       // Theme Management Functions
       function loadTheme() {{
@@ -1080,21 +1103,12 @@ def get_html_template(games_json_str, username):
       }}
 
       function applyTheme(theme) {{
-        if (theme === 'light') {{
-          document.body.classList.add('light-theme');
-          themeToggleBtn.textContent = '☀️ Claro';
-          localStorage.setItem('bgg-theme', 'light');
-        }} else {{
-          document.body.classList.remove('light-theme');
-          themeToggleBtn.textContent = '🌙 Oscuro';
-          localStorage.setItem('bgg-theme', 'dark');
-        }}
-      }}
-
-      function toggleTheme() {{
-        const currentTheme = localStorage.getItem('bgg-theme') || 'dark';
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
+        const selectedTheme = theme === 'light' ? 'light' : 'dark';
+        document.body.classList.toggle('light-theme', selectedTheme === 'light');
+        themeButtons.forEach((button) => {{
+          button.setAttribute('aria-pressed', String(button.dataset.theme === selectedTheme));
+        }});
+        localStorage.setItem('bgg-theme', selectedTheme);
       }}
 
       // Initial Setup
@@ -1113,8 +1127,10 @@ def get_html_template(games_json_str, username):
         sortSelect.addEventListener('change', renderGames);
         playersSelect.addEventListener('change', renderGames);
         
-        // Theme toggle
-        themeToggleBtn.addEventListener('click', toggleTheme);
+        // Theme selection
+        themeButtons.forEach((button) => {{
+          button.addEventListener('click', () => applyTheme(button.dataset.theme));
+        }});
         
         // View Toggle Listener
         viewToggleBtn.addEventListener('click', () => {{
