@@ -1045,6 +1045,9 @@ def get_html_template(games_json_str, username):
           <button class="filter-tag" data-filter="modern">Modernos (≥ 2020)</button>
           <button class="filter-tag" data-filter="short">Partidas Cortas (≤ 45 min)</button>
           <button class="filter-tag" data-filter="long">Partidas Largas (≥ 90 min)</button>
+          <span class="tag-label">Orden alfabético:</span>
+          <button type="button" class="filter-tag alphabetical-sort" data-sort="name-asc" aria-pressed="false">A-Z</button>
+          <button type="button" class="filter-tag alphabetical-sort" data-sort="name-desc" aria-pressed="false">Z-A</button>
         </div>
       </section>
 
@@ -1079,12 +1082,21 @@ def get_html_template(games_json_str, username):
       const searchInput = document.getElementById('search-input');
       const sortSelect = document.getElementById('sort-select');
       const playersSelect = document.getElementById('players-select');
+      const compareNames = (a, b) => a.name.localeCompare(b.name, 'es', {{ sensitivity: 'base' }});
+      const alphabeticalSortButtons = document.querySelectorAll('.alphabetical-sort');
+      const updateAlphabeticalSortButtons = () => {{
+        alphabeticalSortButtons.forEach(button => {{
+          const isActive = button.dataset.sort === sortSelect.value;
+          button.classList.toggle('active', isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        }});
+      }};
       const viewToggleBtn = document.getElementById('view-toggle');
       const viewToggleIcon = document.getElementById('view-toggle-icon');
       const viewToggleText = document.getElementById('view-toggle-text');
       const gamesContainer = document.getElementById('games-container');
       const showingSummary = document.getElementById('showing-summary');
-      const tagButtons = document.querySelectorAll('.filter-tag');
+      const tagButtons = document.querySelectorAll('.filter-tag[data-filter]');
 
       // Stats Elements
       const statTotalGames = document.getElementById('stat-total-games');
@@ -1120,11 +1132,22 @@ def get_html_template(games_json_str, username):
         calculateGlobalStats();
         
         // Initial render
+        updateAlphabeticalSortButtons();
         renderGames();
         
         // Listeners
         searchInput.addEventListener('input', renderGames);
-        sortSelect.addEventListener('change', renderGames);
+        sortSelect.addEventListener('change', () => {{
+          updateAlphabeticalSortButtons();
+          renderGames();
+        }});
+        alphabeticalSortButtons.forEach(button => {{
+          button.addEventListener('click', () => {{
+            sortSelect.value = button.dataset.sort;
+            updateAlphabeticalSortButtons();
+            renderGames();
+          }});
+        }});
         playersSelect.addEventListener('change', renderGames);
         
         // Theme selection
@@ -1230,15 +1253,15 @@ def get_html_template(games_json_str, username):
         // 4. Sorting
         const sortBy = sortSelect.value;
         if (sortBy === 'year-asc') {{
-          filtered.sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
+          filtered.sort((a, b) => a.year - b.year || compareNames(a, b));
         }} else if (sortBy === 'year-desc') {{
-          filtered.sort((a, b) => b.year - a.year || a.name.localeCompare(b.name));
+          filtered.sort((a, b) => b.year - a.year || compareNames(a, b));
         }} else if (sortBy === 'name-asc') {{
-          filtered.sort((a, b) => a.name.localeCompare(b.name));
+          filtered.sort(compareNames);
         }} else if (sortBy === 'name-desc') {{
-          filtered.sort((a, b) => b.name.localeCompare(a.name));
+          filtered.sort((a, b) => compareNames(b, a));
         }} else if (sortBy === 'rating-desc') {{
-          filtered.sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name));
+          filtered.sort((a, b) => b.rating - a.rating || compareNames(a, b));
         }}
 
         // 5. Render HTML

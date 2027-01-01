@@ -24,6 +24,16 @@ https://boardgamegeek.com/xmlapi2/collection?username=pezhammer&subtype=boardgam
    ```
 5. ✅ Se generará automáticamente el archivo `index.html` con tu dashboard interactivo
 
+## Ordenación
+
+En el selector de ordenación del dashboard puedes ordenar los juegos por:
+
+- Año de publicación, del más antiguo al más reciente o viceversa
+- Nombre, alfabéticamente de A a Z o de Z a A (según el alfabeto español, sin distinguir mayúsculas ni acentos)
+- Nota BGG, de mayor a menor
+
+También puedes usar los botones visibles **A-Z** y **Z-A** en la fila de filtros para aplicar directamente la ordenación alfabética.
+
 ## Qué incluye esta descarga
 
 ✓ Todos tus juegos de mesa base (sin expansiones)  
